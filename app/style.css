@@ -1,0 +1,300 @@
+/* StatAtlas — an original look for a statistics explorer: deep pine
+   green, warm paper, one amber accent. System type only, so the
+   site needs no font download and works fully offline. */
+
+:root {
+  --paper: #faf6ef;
+  --card: #ffffff;
+  --ink: #1c2420;
+  --muted: #6b7280;
+  --pine: #0e3b33;
+  --pine-soft: #0e5a4e;
+  --amber: #d97706;
+  --line: #e3ddd0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+header {
+  background: var(--pine);
+  color: #f3efe6;
+  padding: 18px 20px 14px;
+}
+
+.brand {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+.wordmark {
+  font: 700 30px/1.1 Georgia, "Times New Roman", serif;
+  color: #f3efe6;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.edition {
+  font-size: 14px;
+  color: #bcd8cf;
+}
+
+header nav {
+  max-width: 1020px;
+  margin: 12px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+
+header nav a {
+  color: #d8e6de;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 2px 0;
+  border-bottom: 2px solid transparent;
+}
+
+header nav a:hover { color: #ffffff; }
+header nav a[aria-current="page"] {
+  color: #ffffff;
+  border-bottom-color: var(--amber);
+}
+
+main {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 8px 20px 40px;
+}
+
+footer {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+footer a, main a { color: var(--pine-soft); }
+main a:hover { color: var(--amber); }
+
+h1 {
+  font: 700 34px/1.15 Georgia, "Times New Roman", serif;
+  margin: 28px 0 8px;
+}
+
+h2 {
+  font: 700 22px/1.25 Georgia, "Times New Roman", serif;
+  margin: 0 0 8px;
+}
+
+h3 { margin: 0 0 6px; }
+
+.lede {
+  font-size: 18px;
+  color: #37413c;
+  max-width: 68ch;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin: 22px 0;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--pine-soft);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.kpi h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+
+.kpi .big {
+  font: 700 34px/1.1 Georgia, "Times New Roman", serif;
+  margin: 0 0 4px;
+}
+
+.kpi p { margin: 0 0 2px; }
+.kpi .year { font-size: 13px; color: var(--muted); }
+
+canvas {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+}
+
+.figures {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 15px;
+}
+
+.figures caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 4px 0 8px;
+}
+
+.figures th, .figures td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.figures thead th { border-bottom: 2px solid var(--pine); }
+.figures tbody th { font-weight: 600; }
+
+.src, .muted { color: var(--muted); font-size: 14px; }
+
+.explore {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.explore a {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.explore a:hover { border-color: var(--pine-soft); }
+.explore strong { display: block; font-size: 18px; color: var(--pine); }
+.explore span { color: var(--muted); font-size: 14px; }
+
+.legend { list-style: none; padding: 0; margin: 8px 0 0; }
+.legend li { padding: 3px 0; }
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 8px;
+}
+
+.releases { padding-left: 20px; }
+.releases li { margin-bottom: 6px; }
+.sources li { margin-bottom: 8px; }
+
+.defs dt { font-weight: 700; margin-top: 10px; }
+.defs dd { margin: 2px 0 0; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+}
+
+.controls label { font-weight: 600; }
+
+input[type="search"], select {
+  font: inherit;
+  padding: 7px 10px;
+  border: 1px solid #c9c2b2;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--pine-soft);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover { background: var(--pine); }
+
+.year-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.year-facts div {
+  border-left: 3px solid var(--amber);
+  padding-left: 10px;
+}
+
+.year-facts dt { font-size: 13px; color: var(--muted); }
+.year-facts dd {
+  margin: 2px 0 0;
+  font: 700 22px/1.2 Georgia, "Times New Roman", serif;
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 12px 0;
+}
+
+.compare-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.compare-card .big {
+  font: 700 28px/1.1 Georgia, "Times New Roman", serif;
+  margin: 0 0 4px;
+}
+
+.compare-card p { margin: 0 0 2px; }
+
+@media (max-width: 720px) {
+  h1 { font-size: 27px; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .explore { grid-template-columns: 1fr; }
+  .year-facts { grid-template-columns: 1fr 1fr; }
+  .compare { grid-template-columns: 1fr; }
+  .card { padding: 16px; }
+  .figures { display: block; overflow-x: auto; }
+}
+
+@media (max-width: 480px) {
+  .kpis { grid-template-columns: 1fr; }
+  header nav { gap: 4px 14px; }
+}
