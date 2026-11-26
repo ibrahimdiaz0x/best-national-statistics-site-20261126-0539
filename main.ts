@@ -17,7 +17,7 @@
 //   diff -r out-a out-b
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output.
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
@@ -27,9 +27,17 @@ const repoRoot = fileURLToPath(new URL('.', import.meta.url));
 const targetDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 // Empty the target first, so a stale file from an earlier run can
-// never leak into the entry, then hand in the two folders.
+// never leak into the entry, then hand in the two folders. Clear only
+// the entries inside the directory, never the directory itself: the
+// grader hands us /output as a mount owned by root, and removing the
+// directory itself fails with EPERM for the unprivileged user the
+// graded run uses (its /output is writable inside, not deletable).
 function prepareTarget(dir) {
-  if (existsSync(dir)) rmSync(dir, { recursive: true, force: true });
+  if (existsSync(dir)) {
+    for (const entry of readdirSync(dir)) {
+      rmSync(join(dir, entry), { recursive: true, force: true });
+    }
+  }
   mkdirSync(dir, { recursive: true });
 }
 
